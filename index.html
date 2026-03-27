@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Un Regalo Especial para Wilovea</title>
+    
+    <!-- Tailwind CSS con configuración personalizada -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            light: '#f9f1d8',
+                            DEFAULT: '#d4af37',
+                            dark: '#aa8c2c',
+                        },
+                        ivory: '#faf9f6'
+                    },
+                    fontFamily: {
+                        script: ['"Great Vibes"', 'cursive'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- jQuery y Canvas Confetti -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            background-color: #faf9f6;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(212, 175, 55, 0.05), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(212, 175, 55, 0.08), transparent 25%);
+            overflow-x: hidden;
+        }
+
+        /* Estilos de la tarjeta 3D */
+        .flip-container {
+            perspective: 1000px;
+            width: 100%;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .flip-card {
+            width: 100%;
+            height: 350px;
+            position: relative;
+            transition: transform 0.8s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        @media (min-width: 768px) {
+            .flip-card { height: 450px; }
+        }
+
+        .flip-card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle, #ffffff 0%, #faf9f6 100%);
+            border-radius: 2rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.06), inset 0 0 0 1px rgba(212, 175, 55, 0.1);
+        }
+
+        .face.back {
+            transform: rotateY(180deg);
+        }
+
+        .control-img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            filter: drop-shadow(0 15px 15px rgba(0,0,0,0.15));
+            transition: transform 0.3s ease;
+            border-radius: 25px;
+        }
+
+        .face:hover .control-img {
+            transform: scale(1.05);
+        }
+
+        /* Glassmorphism para el mensaje */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 32px 0 rgba(212, 175, 55, 0.15);
+        }
+
+        /* Animación de pulso para el botón */
+        @keyframes pulse-gold {
+            0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(212, 175, 55, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+        }
+        .btn-pulse {
+            animation: pulse-gold 2s infinite;
+        }
+
+        /* Elementos iniciales ocultos */
+        .reveal-element {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease-out;
+        }
+        .reveal-element.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        #secret-message { display: none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans text-gray-800 selection:bg-gold-light selection:text-gold-dark">
+
+    <!-- Header decorativo -->
+    <header class="w-full py-8 flex justify-center reveal-element">
+        <div class="h-[1px] w-24 bg-gradient-to-r from-transparent via-gold to-transparent"></div>
+        <div class="mx-4 text-gold">✧</div>
+        <div class="h-[1px] w-24 bg-gradient-to-r from-transparent via-gold to-transparent"></div>
+    </header>
+
+    <main class="flex-grow flex flex-col items-center px-4 pb-20">
+        
+        <!-- Título principal -->
+        <div class="text-center mb-12 reveal-element" style="transition-delay: 0.2s;">
+            <p class="text-gold font-medium tracking-[0.2em] uppercase text-xs md:text-sm mb-4">Un detalle preparado con el corazón</p>
+            <h1 class="font-script text-6xl md:text-8xl text-gray-900 mb-2">Para Mi WilovCa</h1>
+            <p class="text-gray-500 italic">El regalo que estaba esperando el momento perfecto.</p>
+        </div>
+
+        <!-- Contenedor Interactívo del Control -->
+        <div class="w-full relative mb-12 reveal-element" style="transition-delay: 0.4s;">
+            <div class="flip-container">
+                <div class="flip-card" id="control-card">
+                    <div class="face front">
+                        <img src="imgFrontal.jpg" alt="Control PS5 Frontal" class="control-img">
+                    </div>
+                    <div class="face back">
+                        <img src="imgReverso.jpg" alt="Control PS5 Trasero" class="control-img">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botón de acción -->
+            <div class="text-center mt-10">
+                <button id="btn-flip" class="group bg-white border border-gold text-gold px-8 py-3 rounded-full font-medium hover:bg-gold hover:text-white transition-all duration-300 flex items-center mx-auto space-x-3 btn-pulse">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transform group-hover:rotate-180 transition-transform duration-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    </svg>
+                    <span id="btn-text" class="tracking-wide">Descubrir el reverso</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mensaje Revelado (Carta Premium) -->
+        <div id="secret-message" class="w-full max-w-4xl mt-8">
+            <div class="glass-panel p-8 md:p-14 rounded-3xl relative overflow-hidden">
+                <!-- Esquinas decorativas -->
+                <div class="absolute top-4 left-4 w-8 h-8 border-t-2 border-l-2 border-gold opacity-50"></div>
+                <div class="absolute top-4 right-4 w-8 h-8 border-t-2 border-r-2 border-gold opacity-50"></div>
+                <div class="absolute bottom-4 left-4 w-8 h-8 border-b-2 border-l-2 border-gold opacity-50"></div>
+                <div class="absolute bottom-4 right-4 w-8 h-8 border-b-2 border-r-2 border-gold opacity-50"></div>
+
+                <div class="text-center mb-10">
+                    <h2 class="font-script text-5xl text-gold mb-4">Mi amor,</h2>
+                    <div class="h-[1px] w-16 bg-gold mx-auto"></div>
+                </div>
+                
+                <div class="space-y-6 text-gray-700 leading-relaxed text-lg md:text-justify px-4 md:px-10">
+                    <p>
+                        Diseñé este regalo con muchísima emoción para su cumpleaños. Lamento en el alma no haber podido entregárselo ese día tal como lo había soñado, pero hoy, al fin, quiero que vea todo lo que significa para mí.
+                        Esta fue la primera palanca de PS5 que me compré, en aquella época en la que gastaba por impulso. Hoy quiero regalársela para que tenga un pedacito de mí siempre en su cuarto, porque ya sabe que jugar es mi pasatiempo favorito. Pero no es solo eso: personalicé este mando para unir mi mundo con el suyo. En este objeto que significa tanto para mí, quise plasmar su gran pasión por viajar y la fecha exacta en la que comenzó nuestra propia aventura.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 my-12 text-left">
+                        <div class="bg-white bg-opacity-60 p-6 rounded-2xl border border-gold-light hover:shadow-lg transition duration-300">
+                            <div class="text-gold mb-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                            </div>
+                            <h4 class="font-semibold text-gray-900 text-lg mb-2">29 de Diciembre de 2023</h4>
+                            <p class="text-sm text-gray-600">Nuestra fecha especial está grabada en dorado, para que ese recuerdo brille siempre con nosotros.</p>
+                        </div>
+                        <div class="bg-white bg-opacity-60 p-6 rounded-2xl border border-gold-light hover:shadow-lg transition duration-300">
+                            <div class="text-gold mb-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                            </div>
+                            <h4 class="font-semibold text-gray-900 text-lg mb-2">Nuestro Mapa</h4>
+                            <p class="text-sm text-gray-600">Ecuador, República Dominicana, San Andrés, Argentina y Brasil Cada avión es un sueño que hemos cumplido juntos y vamos a cumplir.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-gold-light bg-opacity-30 p-8 rounded-2xl text-center">
+                        <span class="text-gold text-4xl font-bold block mb-2">?</span>
+                        <p class="font-medium text-gray-800">
+                            Ese gran signo de interrogación representa nuestro futuro. Todos los destinos que aún nos faltan por descubrir de la mano.
+                        </p>
+                    </div>
+
+                    <p class="pt-8 font-medium text-xl text-center italic text-gray-900">
+                        ¡Feliz cumpleaños atrasado! Te amo infinitamente.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        $(document).ready(function() {
+            // Activar las animaciones de entrada suave al cargar la página
+            setTimeout(() => {
+                $('.reveal-element').addClass('visible');
+            }, 100);
+
+            let isFlipped = false;
+            let messageRevealed = false;
+
+            // Función para lanzar confeti dorado
+            function throwConfetti() {
+                var defaults = {
+                    colors: ['#d4af37', '#f9f1d8', '#ffffff', '#aa8c2c'],
+                    disableForReducedMotion: true
+                };
+
+                confetti(Object.assign({}, defaults, { particleCount: 100, spread: 70, origin: { y: 0.6 } }));
+                
+                // Segundo disparo sutil
+                setTimeout(() => {
+                    confetti(Object.assign({}, defaults, { particleCount: 50, spread: 100, origin: { y: 0.6 } }));
+                }, 400);
+            }
+
+            // Lógica principal al girar la tarjeta
+            function handleFlip() {
+                $('.flip-card').toggleClass('flipped');
+                isFlipped = !isFlipped;
+
+                if (isFlipped) {
+                    $('#btn-text').text('Ver la parte frontal');
+                    $('#btn-flip').removeClass('btn-pulse'); // Quitar el pulso una vez que ya interactuó
+                    
+                    // Si es la primera vez que gira, revelar mensaje y lanzar confeti
+                    if (!messageRevealed) {
+                        setTimeout(() => {
+                            throwConfetti();
+                            
+                            // Mostrar el mensaje con animación de Slide Down
+                            $('#secret-message').slideDown(1200, function() {
+                                // Hacer scroll suave hacia el mensaje una vez que está visible
+                                $('html, body').animate({
+                                    scrollTop: $("#secret-message").offset().top - 80
+                                }, 1000, 'swing');
+                            });
+                            
+                            messageRevealed = true;
+                        }, 600); // Pequeño retraso para dejar que la tarjeta termine de girar
+                    }
+                } else {
+                    $('#btn-text').text('Descubrir el reverso');
+                }
+            }
+
+            // Eventos de click
+            $('#btn-flip').on('click', handleFlip);
+            $('#control-card').on('click', handleFlip);
+        });
+    </script>
+</body>
+</html>
